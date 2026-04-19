@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1E0F07">
+  <title>Mariana Martins | Brown Evolution — Design de Sobrancelhas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* =====================
+       TOKENS & RESET
+    ===================== */
+    :root {
+      --brown-dark:  #1E0F07;
+      --brown-mid:   #6B3D2E;
+      --brown-light: #A0674E;
+      --gold:        #C9A463;
+      --gold-light:  #DDB877;
+      --cream:       #FDF8F0;
+      --cream-dark:  #F0E6D2;
+      --white:       #FFFFFF;
+      --text-dark:   #1E0F07;
+      --text-mid:    #4A3728;
+      --text-muted:  rgba(253,248,240,0.55);
+      --radius-card: 18px;
+      --transition:  0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    html { font-size:16px; -webkit-text-size-adjust:100%; }
+
+    body {
+      font-family:'Inter', sans-serif;
+      background:var(--brown-dark);
+      color:var(--text-dark);
+      overflow:hidden;
+      height:100dvh;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    img { display:block; max-width:100%; }
+    a   { text-decoration:none; }
+
+    /* =====================
+       SCROLL CONTAINER
+    ===================== */
+    .scroll-container {
+      height:100dvh;
+      overflow-y:scroll;
+      scroll-snap-type:y mandatory;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+    }
+    .scroll-container::-webkit-scrollbar { display:none; }
+
+    /* =====================
+       SECTIONS BASE
+    ===================== */
+    section {
+      height:100dvh;
+      scroll-snap-align:start;
+      scroll-snap-stop:always;
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* =====================
+       FIXED: NAV
+    ===================== */
+    nav {
+      position:fixed;
+      top:0; left:0; right:0;
+      z-index:200;
+      padding:18px 22px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      transition:background var(--transition), backdrop-filter var(--transition);
+    }
+    nav.solid {
+      background:rgba(30,15,7,0.92);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+    }
+
+    .nav-logo {
+      font-family:'Playfair Display', serif;
+      font-size:1rem;
+      color:var(--white);
+      letter-spacing:.04em;
+      user-select:none;
+    }
+    .nav-logo span { color:var(--gold); }
+
+    .hamburger {
+      background:none;
+      border:none;
+      cursor:pointer;
+      padding:6px;
+      display:flex;
+      flex-direction:column;
+      gap:5px;
+    }
+    .hamburger b {
+      display:block;
+      width:22px;
+      height:2px;
+      background:var(--white);
+      border-radius:2px;
+      transition:var(--transition);
+      font-weight:normal;
+    }
+    .hamburger.open b:nth-child(1) { transform:rotate(45deg) translate(5px,5px); }
+    .hamburger.open b:nth-child(2) { opacity:0; }
+    .hamburger.open b:nth-child(3) { transform:rotate(-45deg) translate(5px,-5px); }
+
+    /* =====================
+       MOBILE MENU
+    ===================== */
+    .mobile-menu {
+      position:fixed;
+      inset:0;
+      z-index:190;
+      background:rgba(30,15,7,0.97);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      gap:36px;
+      transform:translateX(100%);
+      transition:transform .45s cubic-bezier(.77,0,.18,1);
+    }
+    .mobile-menu.open { transform:translateX(0); }
+
+    .mobile-menu a {
+      font-family:'Playfair Display', serif;
+      font-size:2rem;
+      color:var(--white);
+      letter-spacing:.03em;
+      transition:color var(--transition);
+    }
+    .mobile-menu a:hover { color:var(--gold); }
+
+    /* =====================
+       DOT NAVIGATION
+    ===================== */
+    .dot-nav {
+      position:fixed;
+      right:16px;
+      top:50%;
+      transform:translateY(-50%);
+      z-index:150;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .dot-nav button {
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      border:1.5px solid var(--gold);
+      background:transparent;
+      cursor:pointer;
+      padding:0;
+      transition:all var(--transition);
+    }
+    .dot-nav button.active {
+      background:var(--gold);
+      transform:scale(1.4);
+    }
+
+    /* =====================
+       SHARED HELPERS
+    ===================== */
+    .tag {
+      font-size:.65rem;
+      font-weight:600;
+      letter-spacing:.28em;
+      text-transform:uppercase;
+      color:var(--gold);
+    }
+
+    .section-title {
+      font-family:'Playfair Display', serif;
+      font-size:clamp(1.9rem,6vw,2.6rem);
+      line-height:1.15;
+      color:var(--brown-dark);
+    }
+    .section-title em { color:var(--gold); font-style:italic; }
+    .section-title.light { color:var(--white); }
+    .section-title.light em { color:var(--gold); }
+
+    .btn-gold {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      background:var(--gold);
+      color:var(--brown-dark);
+      font-size:.82rem;
+      font-weight:700;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      padding:16px 30px;
+      border-radius:50px;
+      border:none;
+      cursor:pointer;
+      transition:all var(--transition);
+      box-shadow:0 8px 28px rgba(201,164,99,.28);
+    }
+    .btn-gold:hover {
+      background:var(--gold-light);
+      transform:translateY(-2px);
+      box-shadow:0 12px 36px rgba(201,164,99,.38);
+    }
+    .btn-gold svg { flex-shrink:0; }
+
+    .btn-ghost {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      background:transparent;
+      color:var(--white);
+      font-size:.82rem;
+      font-weight:500;
+      letter-spacing:.06em;
+      padding:15px 28px;
+      border-radius:50px;
+      border:1.5px solid rgba(201,164,99,.4);
+      transition:all var(--transition);
+    }
+    .btn-ghost:hover {
+      border-color:var(--gold);
+      background:rgba(201,164,99,.1);
+    }
+
+    /* =====================
+       SECTION 1 — HERO
+    ===================== */
+    #hero { background:var(--brown-dark); }
+
+    .hero-bg {
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(170deg, rgba(30,15,7,.72) 0%, rgba(30,15,7,.38) 55%, rgba(30,15,7,.62) 100%),
+        url('fotos/Foto_Capa.PNG')
+        center top/cover no-repeat;
+    }
+
+    .hero-content {
+      position:relative;
+      z-index:2;
+      text-align:center;
+      padding:0 28px;
+      max-width:440px;
+    }
+
+    .hero-tag {
+      display:inline-block;
+      font-size:.62rem;
+      letter-spacing:.3em;
+      text-transform:uppercase;
+      color:var(--gold);
+      font-weight:600;
+      margin-bottom:22px;
+      padding:7px 16px;
+      border:1px solid rgba(201,164,99,.35);
+      border-radius:50px;
+    }
+
+    .hero-title {
+      font-family:'Playfair Display', serif;
+      font-size:clamp(2.4rem,10vw,3.8rem);
+      color:var(--white);
+      line-height:1.1;
+      margin-bottom:12px;
+    }
+    .hero-title em { color:var(--gold); font-style:italic; }
+
+    .hero-sub {
+      font-size:clamp(.8rem,2.8vw,1rem);
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:rgba(253,248,240,.65);
+      margin-bottom:24px;
+      font-weight:300;
+    }
+
+    .hero-desc {
+      font-size:.88rem;
+      color:rgba(253,248,240,.72);
+      line-height:1.8;
+      margin-bottom:38px;
+    }
+
+    .hero-scroll {
+      position:absolute;
+      bottom:env(safe-area-inset-bottom, 32px);
+      left:50%;
+      transform:translateX(-50%);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:6px;
+      color:rgba(253,248,240,.4);
+      font-size:.6rem;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      animation:nudge 2.2s ease-in-out infinite;
+    }
+    @keyframes nudge {
+      0%,100% { transform:translateX(-50%) translateY(0); }
+      50%      { transform:translateX(-50%) translateY(9px); }
+    }
+
+    /* =====================
+       SECTION 2 — SOBRE
+    ===================== */
+    #sobre { background:var(--cream); justify-content:flex-start; }
+
+    .sobre-inner {
+      width:100%;
+      max-width:480px;
+      padding:88px 28px 36px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:22px;
+      text-align:center;
+    }
+
+    .sobre-photo {
+      width:110px;
+      height:110px;
+      border-radius:50%;
+      object-fit:cover;
+      border:3.5px solid var(--gold);
+      box-shadow:0 6px 28px rgba(107,61,46,.18);
+    }
+
+    .sobre-text {
+      font-size:.9rem;
+      color:var(--text-mid);
+      line-height:1.85;
+    }
+
+    .sobre-divider {
+      width:48px;
+      height:2px;
+      background:var(--gold);
+      border-radius:2px;
+      margin:2px auto;
+    }
+
+    .stats {
+      display:flex;
+      gap:28px;
+      justify-content:center;
+    }
+    .stat { text-align:center; }
+    .stat-n {
+      font-family:'Playfair Display', serif;
+      font-size:1.8rem;
+      color:var(--gold);
+      font-weight:700;
+      display:block;
+      line-height:1;
+    }
+    .stat-l {
+      font-size:.62rem;
+      color:var(--text-mid);
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      margin-top:4px;
+      display:block;
+    }
+
+    /* =====================
+       SECTION 3 — SERVIÇOS
+    ===================== */
+    #servicos {
+      background:var(--brown-dark);
+      justify-content:flex-start;
+    }
+
+    .servicos-inner {
+      width:100%;
+      max-width:480px;
+      height:100%;
+      padding:82px 22px env(safe-area-inset-bottom, 24px);
+      display:flex;
+      flex-direction:column;
+      gap:0;
+      overflow-y:auto;
+      scrollbar-width:none;
+    }
+    .servicos-inner::-webkit-scrollbar { display:none; }
+
+    .servicos-header {
+      text-align:center;
+      margin-bottom:18px;
+      flex-shrink:0;
+    }
+
+    .service-list {
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      flex:1;
+    }
+
+    .service-card {
+      background:rgba(255,255,255,.055);
+      border:1px solid rgba(201,164,99,.18);
+      border-radius:var(--radius-card);
+      padding:16px 20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      transition:all var(--transition);
+    }
+    .service-card:hover, .service-card:active {
+      background:rgba(201,164,99,.1);
+      border-color:rgba(201,164,99,.5);
+      transform:translateX(3px);
+    }
+
+    .service-name {
+      font-size:.92rem;
+      font-weight:500;
+      color:var(--white);
+      flex:1;
+    }
+
+    .service-price {
+      font-family:'Playfair Display', serif;
+      font-size:1.05rem;
+      color:var(--gold);
+      font-weight:600;
+      white-space:nowrap;
+      flex-shrink:0;
+    }
+
+    .servicos-cta {
+      margin-top:18px;
+      text-align:center;
+      flex-shrink:0;
+    }
+
+    /* =====================
+       SECTION 4 — GALERIA
+    ===================== */
+    #galeria {
+      background:var(--cream-dark);
+      justify-content:flex-start;
+    }
+
+    .galeria-inner {
+      width:100%;
+      max-width:480px;
+      padding:82px 20px 28px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      align-items:center;
+    }
+
+    .galeria-header { text-align:center; }
+
+    .galeria-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      grid-template-rows:repeat(2,1fr);
+      gap:7px;
+      width:100%;
+      aspect-ratio:1.1;
+    }
+
+    .gal-item {
+      border-radius:12px;
+      overflow:hidden;
+      background:var(--cream);
+    }
+    .gal-item img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .5s ease;
+    }
+    .gal-item:hover img { transform:scale(1.06); }
+    .gal-item.span2 { grid-column:span 2; }
+
+    .galeria-note {
+      font-size:.7rem;
+      color:var(--text-mid);
+      opacity:.7;
+      text-align:center;
+    }
+
+    /* =====================
+       SECTION 5 — DEPOIMENTOS
+    ===================== */
+    #depoimentos {
+      background:var(--white);
+      justify-content:flex-start;
+    }
+
+    .depo-inner {
+      width:100%;
+      max-width:480px;
+      height:100%;
+      padding:82px 22px env(safe-area-inset-bottom, 24px);
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      overflow-y:auto;
+      scrollbar-width:none;
+    }
+    .depo-inner::-webkit-scrollbar { display:none; }
+
+    .depo-header {
+      text-align:center;
+      flex-shrink:0;
+    }
+
+    .depo-card {
+      background:var(--cream);
+      border-radius:20px;
+      padding:20px 20px 18px;
+      flex-shrink:0;
+    }
+
+    .depo-stars {
+      color:var(--gold);
+      font-size:.85rem;
+      margin-bottom:10px;
+      letter-spacing:2px;
+    }
+
+    .depo-text {
+      font-size:.87rem;
+      color:var(--text-mid);
+      line-height:1.75;
+      font-style:italic;
+      margin-bottom:14px;
+    }
+
+    .depo-author {
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .depo-avatar {
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      background:var(--gold);
+      color:var(--white);
+      font-weight:700;
+      font-size:.82rem;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
+    }
+
+    .depo-name {
+      font-size:.85rem;
+      font-weight:600;
+      color:var(--brown-dark);
+    }
+
+    /* =====================
+       SECTION 6 — CONTATO
+    ===================== */
+    #contato { background:var(--brown-dark); }
+
+    .contato-glow {
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 40%, rgba(201,164,99,.07) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 70%, rgba(107,61,46,.35) 0%, transparent 55%);
+      pointer-events:none;
+    }
+
+    .contato-inner {
+      position:relative;
+      z-index:2;
+      width:100%;
+      max-width:440px;
+      padding:80px 28px env(safe-area-inset-bottom, 36px);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:24px;
+      text-align:center;
+    }
+
+    .contato-header { display:flex; flex-direction:column; gap:10px; }
+
+    .contato-desc {
+      font-size:.9rem;
+      color:rgba(253,248,240,.68);
+      line-height:1.75;
+      max-width:320px;
+    }
+
+    .contato-actions {
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .btn-whatsapp {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      background:#25D366;
+      color:var(--white);
+      font-size:.9rem;
+      font-weight:700;
+      padding:18px 28px;
+      border-radius:50px;
+      transition:all var(--transition);
+      box-shadow:0 8px 24px rgba(37,211,102,.22);
+    }
+    .btn-whatsapp:hover {
+      background:#22c05e;
+      transform:translateY(-2px);
+      box-shadow:0 12px 32px rgba(37,211,102,.3);
+    }
+
+    .contato-info {
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .info-row {
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      color:rgba(253,248,240,.65);
+      font-size:.84rem;
+      text-align:left;
+    }
+    .info-row svg { color:var(--gold); flex-shrink:0; margin-top:2px; }
+
+    .contato-footer {
+      font-size:.65rem;
+      color:rgba(253,248,240,.25);
+      letter-spacing:.06em;
+      margin-top:4px;
+    }
+
+    /* =====================
+       SCROLL INDICATOR LINE
+       (side progress)
+    ===================== */
+    .progress-line {
+      position:fixed;
+      left:0; top:0;
+      width:3px;
+      height:0%;
+      background:var(--gold);
+      z-index:300;
+      transition:height var(--transition);
+      border-radius:0 2px 2px 0;
+    }
+
+    /* =====================
+       ANIMATIONS
+    ===================== */
+    .fade-up {
+      opacity:0;
+      transform:translateY(28px);
+      transition:opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible {
+      opacity:1;
+      transform:translateY(0);
+    }
+    .fade-up:nth-child(2) { transition-delay:.1s; }
+    .fade-up:nth-child(3) { transition-delay:.2s; }
+    .fade-up:nth-child(4) { transition-delay:.3s; }
+    .fade-up:nth-child(5) { transition-delay:.4s; }
+  </style>
+</head>
+<body>
+
+<!-- Progress line -->
+<div class="progress-line" id="progressLine"></div>
+
+<!-- =====================
+     NAVIGATION
+===================== -->
+<nav id="navbar">
+  <div class="nav-logo">Mariana <span>Martins</span></div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <b></b><b></b><b></b>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="goTo(0);toggleMenu()">Início</a>
+  <a onclick="goTo(1);toggleMenu()">Sobre</a>
+  <a onclick="goTo(2);toggleMenu()">Serviços</a>
+  <a onclick="goTo(3);toggleMenu()">Galeria</a>
+  <a onclick="goTo(4);toggleMenu()">Depoimentos</a>
+  <a onclick="goTo(5);toggleMenu()">Contato</a>
+</div>
+
+<!-- Dot Navigation -->
+<div class="dot-nav" id="dotNav">
+  <button class="active" onclick="goTo(0)" title="Início"></button>
+  <button onclick="goTo(1)" title="Sobre"></button>
+  <button onclick="goTo(2)" title="Serviços"></button>
+  <button onclick="goTo(3)" title="Galeria"></button>
+  <button onclick="goTo(4)" title="Depoimentos"></button>
+  <button onclick="goTo(5)" title="Contato"></button>
+</div>
+
+<!-- =====================
+     SCROLL CONTAINER
+===================== -->
+<div class="scroll-container" id="sc">
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="hero-tag">Brown Evolution</span>
+      <h1 class="hero-title">Design de<br><em>Sobrancelhas</em></h1>
+      <p class="hero-sub">Mariana Martins</p>
+      <p class="hero-desc">Realce sua beleza natural com um design exclusivo e personalizado para o formato único do seu rosto.</p>
+      <a href="https://wa.me/5561981013733?text=Olá%20Mariana!%20Gostaria%20de%20agendar%20um%20horário." class="btn-gold" target="_blank" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Agendar pelo WhatsApp
+      </a>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      Deslize
+    </div>
+  </section>
+
+  <!-- ── SOBRE ── -->
+  <section id="sobre">
+    <div class="sobre-inner">
+      <img src="fotos/FotoDePerfil.PNG"
+           alt="Mariana Martins" class="sobre-photo fade-up" loading="lazy">
+      <div class="fade-up" style="display:flex;flex-direction:column;gap:8px;text-align:center;">
+        <p class="tag">Sobre mim</p>
+        <h2 class="section-title">Especialista em <em>beleza</em></h2>
+      </div>
+      <div class="sobre-divider fade-up"></div>
+      <p class="sobre-text fade-up">
+        Sou Mariana Martins, especialista em design de sobrancelhas com foco em realçar a beleza única de cada cliente. Meu trabalho é transformar olhares com técnicas precisas, personalizadas e cheias de cuidado.
+      </p>
+      <div class="stats fade-up">
+        <div class="stat">
+          <span class="stat-n">500+</span>
+          <span class="stat-l">Clientes</span>
+        </div>
+        <div class="stat">
+          <span class="stat-n">3+</span>
+          <span class="stat-l">Anos</span>
+        </div>
+        <div class="stat">
+          <span class="stat-n">100%</span>
+          <span class="stat-l">Dedicação</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVIÇOS ── -->
+  <section id="servicos">
+    <div class="servicos-inner">
+      <div class="servicos-header">
+        <p class="tag">Tabela de preços</p>
+        <h2 class="section-title light">Nossos <em>serviços</em></h2>
+      </div>
+      <div class="service-list">
+        <div class="service-card">
+          <span class="service-name">Design Personalizado</span>
+          <span class="service-price">R$&nbsp;45</span>
+        </div>
+        <div class="service-card">
+          <span class="service-name">Design com Henna ou Tintura</span>
+          <span class="service-price">R$&nbsp;55</span>
+        </div>
+        <div class="service-card">
+          <span class="service-name">Buço</span>
+          <span class="service-price">R$&nbsp;18</span>
+        </div>
+        <div class="service-card">
+          <span class="service-name">Epilação Facial</span>
+          <span class="service-price">R$&nbsp;28</span>
+        </div>
+        <div class="service-card">
+          <span class="service-name">Brow Lamination</span>
+          <span class="service-price">R$&nbsp;115</span>
+        </div>
+        <div class="service-card">
+          <span class="service-name">Brow Lamination com Tintura</span>
+          <span class="service-price">R$&nbsp;130</span>
+        </div>
+      </div>
+      <div class="servicos-cta">
+        <a href="https://wa.me/5561981013733?text=Olá%20Mariana!%20Gostaria%20de%20agendar%20um%20horário." class="btn-gold" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Agendar agora
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GALERIA ── -->
+  <section id="galeria">
+    <div class="galeria-inner">
+      <div class="galeria-header">
+        <p class="tag">Portfólio</p>
+        <h2 class="section-title">Nossos <em>resultados</em></h2>
+      </div>
+      <div class="galeria-grid">
+        <div class="gal-item span2">
+          <img src="fotos/IMG_6516.PNG" alt="Resultado" loading="lazy">
+        </div>
+        <div class="gal-item">
+          <img src="fotos/IMG_6518.PNG" alt="Resultado" loading="lazy">
+        </div>
+        <div class="gal-item">
+          <img src="fotos/IMG_6519.PNG" alt="Resultado" loading="lazy">
+        </div>
+        <div class="gal-item">
+          <img src="fotos/IMG_6521.PNG" alt="Resultado" loading="lazy">
+        </div>
+        <div class="gal-item span2">
+          <img src="fotos/Foto_Capa.PNG" alt="Resultado" loading="lazy">
+        </div>
+      </div>
+      <p class="galeria-note">Substitua pelas suas fotos reais</p>
+    </div>
+  </section>
+
+  <!-- ── DEPOIMENTOS ── -->
+  <section id="depoimentos">
+    <div class="depo-inner">
+      <div class="depo-header">
+        <p class="tag">Avaliações</p>
+        <h2 class="section-title">O que dizem <em>sobre nós</em></h2>
+      </div>
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <p class="depo-text">"A Mariana é incrível! Minha sobrancelha ficou perfeita, exatamente do jeito que eu queria. Profissional cuidadosa e atenciosa. Super recomendo!"</p>
+        <div class="depo-author">
+          <div class="depo-avatar">A</div>
+          <span class="depo-name">Ana Paula S.</span>
+        </div>
+      </div>
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <p class="depo-text">"Fiz a laminação e amei o resultado! Profissional atenciosa, ambiente aconchegante e técnica excelente. Já virei cliente fixa!"</p>
+        <div class="depo-author">
+          <div class="depo-avatar">J</div>
+          <span class="depo-name">Juliana Costa</span>
+        </div>
+      </div>
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <p class="depo-text">"Melhor design de sobrancelha que já fiz na vida! O resultado realçou completamente meu olhar. Vale cada centavo."</p>
+        <div class="depo-author">
+          <div class="depo-avatar">F</div>
+          <span class="depo-name">Fernanda Lima</span>
+        </div>
+      </div>
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <p class="depo-text">"Finalmente encontrei uma profissional que entende o meu rosto. O design ficou natural e lindo. Obrigada, Mariana!"</p>
+        <div class="depo-author">
+          <div class="depo-avatar">C</div>
+          <span class="depo-name">Camila Ramos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTATO ── -->
+  <section id="contato">
+    <div class="contato-glow"></div>
+    <div class="contato-inner">
+      <div class="contato-header">
+        <p class="tag">Entre em contato</p>
+        <h2 class="section-title light">Agende seu <em>horário</em></h2>
+      </div>
+      <p class="contato-desc">Transforme seu olhar com um design exclusivo. Fale comigo e vamos marcar seu atendimento!</p>
+      <div class="contato-actions">
+        <a href="https://wa.me/5561981013733?text=Olá%20Mariana!%20Gostaria%20de%20agendar%20um%20horário." class="btn-whatsapp" target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Falar pelo WhatsApp
+        </a>
+        <a href="https://instagram.com/marianamartinssobrancelhas" class="btn-ghost" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+          @marianamartinssobrancelhas
+        </a>
+      </div>
+      <div class="contato-info">
+        <div class="info-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>Quadra 24, Lote 05, Sala 02<br>Etapa A — Valparaíso 1</span>
+        </div>
+        <div class="info-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.76a19.79 19.79 0 01-3.07-8.67A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.16a16 16 0 006.93 6.93l1.53-1.52a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+          <span>+55 61 98101-3733</span>
+        </div>
+      </div>
+      <p class="contato-footer">© 2026 Mariana Martins | Brown Evolution. Todos os direitos reservados.</p>
+    </div>
+  </section>
+
+</div><!-- /scroll-container -->
+
+<script>
+  const sc      = document.getElementById('sc');
+  const sections = Array.from(document.querySelectorAll('section'));
+  const dots     = Array.from(document.querySelectorAll('.dot-nav button'));
+  const navbar   = document.getElementById('navbar');
+  const progress = document.getElementById('progressLine');
+  const ham      = document.getElementById('hamburger');
+  let current    = 0;
+
+  /* ---------- Active section tracking ---------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const idx = sections.indexOf(entry.target);
+      current = idx;
+
+      // Dots
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+
+      // Progress line
+      progress.style.height = ((idx / (sections.length - 1)) * 100) + '%';
+
+      // Nav bg — only show solid from section 2 onward
+      navbar.classList.toggle('solid', idx > 0);
+
+      // Fade-up animations
+      entry.target.querySelectorAll('.fade-up').forEach((el, i) => {
+        setTimeout(() => el.classList.add('visible'), i * 90);
+      });
+    });
+  }, { threshold: 0.55, root: sc });
+
+  sections.forEach(s => io.observe(s));
+
+  /* ---------- Navigate ---------- */
+  function goTo(idx) {
+    sections[idx].scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ---------- Mobile menu ---------- */
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('open');
+    ham.classList.toggle('open');
+  }
+
+  /* ---------- Keyboard nav ---------- */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' && current < sections.length - 1) goTo(current + 1);
+    if (e.key === 'ArrowUp'   && current > 0)                   goTo(current - 1);
+  });
+
+  /* ---------- Close menu on outside click ---------- */
+  document.getElementById('mobileMenu').addEventListener('click', e => {
+    if (e.target === e.currentTarget) toggleMenu();
+  });
+</script>
+</body>
+</html>
