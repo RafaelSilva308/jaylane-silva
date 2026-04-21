@@ -1,0 +1,5 @@
+{
+  "watch": ["index.js", "routes", "services", "config.json"],
+  "ignore": ["data/*", "auth/*", "*.log", "node_modules/*"],
+  "ext": "js,json"
+}

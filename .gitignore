@@ -1,3 +1,14 @@
 WhatsApp*
 .DS_Store
 Thumbs.db
+
+# Config local do Claude Code
+.claude/
+
+# Backend de agendamento
+server/node_modules/
+server/auth/
+server/data/
+server/.env
+server/google-key.json
+server/*.log
